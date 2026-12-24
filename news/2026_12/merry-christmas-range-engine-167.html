@@ -4,11 +4,11 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Merry Christmas! Range Engine 1.67 Experimental Edition - Range Engine News</title>
-        <meta name="description" content="Merry Christmas from the Range Engine team! Try our experimental 1.67 Christmas Special Edition featuring FSR, TAA, Color Grading, and major rendering upgrades."/>
+        <meta name="description" content="Merry Christmas from the Range Engine team! Full release notes for the experimental 1.67 Christmas Special Edition featuring AMD FSR, TAA, Color Grading, and major rendering upgrades."/>
         <meta name="theme-color" content="#f00000">
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Merry Christmas! Range Engine 1.67 Experimental Edition Is Out!"/>
-        <meta property="og:description" content="Merry Christmas from the Range Engine team! Try our experimental 1.67 Christmas Special Edition featuring FSR, TAA, Color Grading, and major rendering upgrades."/>
+        <meta property="og:description" content="Merry Christmas from the Range Engine team! Full release notes for the experimental 1.67 Christmas Special Edition featuring AMD FSR, TAA, Color Grading, and major rendering upgrades."/>
         <meta property="og:site_name" content="Range Engine - News"/>
         <meta property="og:image" content="https://rangeengine.tech/img/webp/ogp_splash.webp"/>
         <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +18,165 @@
         <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Rubik:wght@300..900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="/css/style.min.css">
         <link rel="shortcut icon" href="/img/webp/favicon.webp" />
+        <style>
+            .rn-notice {
+                padding: 12px 16px;
+                margin: 18px 0;
+                font-size: 14px;
+                line-height: 1.5;
+                color: #ffd98a;
+                background-color: rgba(255, 193, 7, 0.1);
+                border: 1px solid rgba(255, 193, 7, 0.35);
+                border-radius: 6px;
+            }
+            .rn-hr {
+                border: 0;
+                border-top: 1px solid rgb(80, 80, 80);
+                margin: 26px 0;
+                box-shadow: none;
+            }
+            .rn-compare {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+                margin: 18px 0;
+            }
+            .rn-compare-3 {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+                margin: 18px 0;
+            }
+            .rn-figure {
+                margin: 0;
+                background: #141414;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            .rn-figure img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+            .rn-figure figcaption {
+                padding: 8px 10px;
+                font-size: 13px;
+                color: #c8c8c8;
+                text-align: center;
+                background: rgba(0, 0, 0, 0.25);
+            }
+            .rn-showcase {
+                display: block;
+                width: 100%;
+                max-width: 780px;
+                height: auto;
+                margin: 16px auto;
+                border-radius: 8px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .rn-code-label {
+                font-size: 13px;
+                color: #a8a8a8;
+                margin: 14px 0 6px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .rn-code {
+                background: #111;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 8px;
+                padding: 14px 16px;
+                overflow-x: auto;
+                font-family: Consolas, "Courier New", monospace;
+                font-size: 13px;
+                line-height: 1.5;
+                color: #e6e6e6;
+                text-align: left;
+                margin: 0 0 18px;
+            }
+            .news-article-info code {
+                background: rgba(255, 255, 255, 0.08);
+                padding: 1px 5px;
+                border-radius: 4px;
+                font-family: Consolas, "Courier New", monospace;
+                font-size: 0.9em;
+                color: #f0f0f0;
+            }
+            .rn-list {
+                margin: 10px 0 16px;
+                padding-left: 22px;
+                text-align: left;
+                line-height: 1.6;
+            }
+            .rn-list li {
+                margin-bottom: 6px;
+            }
+            @media (max-width: 768px) {
+                .rn-compare,
+                .rn-compare-3 {
+                    grid-template-columns: 1fr;
+                }
+            }
+            /* Zoomable Image Overlay (vanilla equivalent of react-medium-image-zoom) */
+            .rn-figure img,
+            .rn-showcase,
+            .nac-banner {
+                cursor: zoom-in;
+                transition: transform 0.2s ease, opacity 0.2s ease;
+            }
+            .rn-figure img:hover,
+            .rn-showcase:hover {
+                opacity: 0.92;
+            }
+            .zoom-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 99999;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                background: rgba(10, 10, 10, 0.88);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                cursor: zoom-out;
+                transition: opacity 0.22s ease, visibility 0.22s ease;
+            }
+            .zoom-overlay.is-open {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            .zoom-overlay img {
+                max-width: calc(100vw - 32px);
+                max-height: calc(100vh - 80px);
+                width: auto;
+                height: auto;
+                border-radius: 8px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+                transform: scale(0.94);
+                transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+                user-select: none;
+                -webkit-user-select: none;
+            }
+            .zoom-overlay.is-open img {
+                transform: scale(1);
+            }
+            .zoom-overlay-caption {
+                margin-top: 12px;
+                font-size: 14px;
+                color: #e0e0e0;
+                text-align: center;
+                max-width: 90vw;
+                pointer-events: none;
+            }
+        </style>
     </head>
     <body id="news-body">
         <div id="header"></div>
@@ -25,29 +184,228 @@
             <div class="news-article-content">
                 <img class="nac-banner" src="/img/webp/ogp_splash.webp" alt="Range Engine 1.67 Christmas Special Edition Banner">
                 <div class="news-article-info">
-                    <h1>Merry Christmas! Range Engine 1.67 Experimental Edition Is Out!</h1>
-                    <p style="color:rgb(87, 87, 87);margin-bottom:20px;">24 December 2026</p>
-                    <hr style="border-color:rgb(80, 80, 80);margin:20px 0;box-shadow:none;">
+                    <h1>Merry Christmas! Range Engine 1.67 (Christmas Special Edition)</h1>
+                    <p style="color:rgb(130, 130, 130);margin-bottom:16px;">Release Date: December 2026 &nbsp;|&nbsp; Experimental Release Notes</p>
+                    <hr class="rn-hr">
+
                     <p><b>Merry Christmas and Happy Holidays to the entire Range Engine community!</b></p>
                     <br>
-                    <p>To celebrate the holiday season and thank everyone who has supported, created games, shared feedback, and helped Range Engine grow throughout the year, we are releasing a special holiday gift: <b>Range Engine 1.67 (Christmas Special Edition)</b>!</p>
-                    <br>
-                    <p style="padding:12px 16px;font-size:14px;line-height:1.5;color:#ffd98a;background-color:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.35);border-radius:6px;">
-                        <b>Experimental Build Notice:</b> Range Engine 1.67 is an experimental holiday build (Windows x64 only, without Linux binaries or source code release). Please back up your projects before opening them in this version. For production work, we recommend using the previous LTS releases available on GitHub Releases.
-                    </p>
-                    <h2>What's new in Range Engine 1.67:</h2>
-                    <ul class="news-list">
-                        <li>AMD FSR Temporal Super Resolution &amp; RCAS Sharpening<p>Full temporal upscaling pipeline with Native AA, Ultra Quality, Quality, Balanced, Performance, Ultra Performance, and Custom scale presets, plus 5-tap RCAS sharpening and automatic MIP LOD bias.</p></li>
-                        <li>Temporal Anti-Aliasing (TAA) &amp; Velocity Buffer<p>New TAA resolve pipeline with Halton sub-pixel jitter, YCoCg variance clipping, depth disocclusion rejection, and per-pixel rigid motion vectors.</p></li>
-                        <li>Color Grading Post-Processing<p>Replaces the legacy Tonemap filter with ACES, AgX, Filmic, and Custom curves, physically-based Bradford white balance, exposure, contrast, vibrance, 3-way color balance, and OpenColorIO 1.x / 2.x compatibility.</p></li>
-                        <li>Unified Atmospheric Sky &amp; Shared Environment Map<p>Atmospheric sky is now rendered once into a shared HDR environment map reused across materials, SSAO, and SSR in both Viewport and Game Mode.</p></li>
-                        <li>SSAO (Alchemy AO), SSR &amp; Subsurface Scattering Overhauls<p>Upgraded procedural Alchemy AO with GI bounce fixes, improved Screen Space Reflections with sky fallback and grazing-angle fixes, and refined SSS shading.</p></li>
-                        <li>Area Lamp Shadows, Penumbra, Bloom &amp; Vignette Improvements<p>Added Area Lamp shadow mapping and range gizmo, upgraded Penumbra Shadows, optimized Bloom passes, and reworked Vignette controls.</p></li>
-                        <li>Expanded Python API &amp; Fixes<p>New SceneFX getters, 3D texture binding in custom 2D filters, legacy 1.6 SceneFX migration fixes, and festive Christmas branding.</p></li>
+                    <p>Range Engine <b>1.67 (Christmas Special Edition)</b> is a special holiday release bringing a major overhaul to rendering, lighting, post-processing, and temporal upscaling pipelines alongside expanded Python API controls, integrated addons, and stability fixes over Range 1.6 Rev2.</p>
+
+                    <div class="rn-notice">
+                        <b>Experimental Build Notice:</b> Range Engine 1.67 is an experimental holiday build (Windows x64 only, without Linux binaries or source code release). Back up your projects before opening them here. For production, use previous LTS builds in GitHub Releases.
+                    </div>
+
+                    <hr class="rn-hr">
+
+                    <h2>AMD FSR Temporal Super Resolution &amp; RCAS Sharpening</h2>
+                    <p>Full AMD FSR-inspired temporal upscaling pipeline integrated with Range Engine's temporal infrastructure, velocity buffer, and SceneFX UI.</p>
+                    <ul class="rn-list">
+                        <li><b>Dual-resolution <code>RAS_TemporalManager</code></b>: full display-resolution <code>RGBA16F</code> color history, render-resolution depth history, AMD Halton jitter sequences (<code>ceil(8 * scaleFactor²)</code>), and unjittered projection matrices for accurate motion vectors.</li>
+                        <li><b>Shaders</b>:
+                            <ul class="rn-list">
+                                <li><code>RAS_FSR_Upscale2DFilter.glsl</code>: jitter-aware EASU polynomial reconstruction with anti-ringing clamp, YCoCg variance clipping, linear view-space depth disocclusion rejection, 5-tap Catmull-Rom history sampling, sub-pixel accumulation, and Karis luminance weighting.</li>
+                                <li><code>RAS_FSR_RCAS2DFilter.glsl</code>: 5-tap AMD FidelityFX RCAS sharpening with noise attenuation and reversible Reinhard HDR tone-mapping compression.</li>
+                            </ul>
+                        </li>
+                        <li><b>Quality Presets</b>: <i>Native AA (1.0x)</i>, <i>Ultra Quality (1.3x)</i>, <i>Quality (1.5x)</i>, <i>Balanced (1.7x)</i>, <i>Performance (2.0x)</i>, <i>Ultra Performance (3.0x)</i>, and <i>Custom</i> (<code>0.33</code>–<code>1.0</code>).</li>
+                        <li>Automatic negative texture MIP LOD bias (cached per <code>GPUTexture</code>), dynamic render-resolution scaling of pre-FSR SSAO and SSR offscreens, and automatic TAA suppression when FSR is active.</li>
                     </ul>
-                    <h3>See all technical details and visual comparisons in the <a class="alink" target="_blank" rel="noopener noreferrer" href="https://github.com/rangeengine/Range-Engine-Wiki/wiki/Release-notes-version-1.67">Full Release Notes</a></h3>
-                    <h2>Try It Today &amp; Happy Holidays!</h2>
-                    <p>We hope you have a wonderful Christmas and an amazing time experimenting with all the new rendering tools in Range Engine 1.67. Your feedback helps shape the future of the engine!</p>
+                    <div class="rn-compare">
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/fsr_off.jpg" alt="Native resolution with FSR Off" loading="lazy">
+                            <figcaption>Native (FSR Off)</figcaption>
+                        </figure>
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/fsr_balanced.jpg" alt="FSR Balanced mode" loading="lazy">
+                            <figcaption>FSR Balanced</figcaption>
+                        </figure>
+                    </div>
+                    <p class="rn-code-label">API Changes</p>
+                    <pre class="rn-code"><code>from bge import logic, render
+
+fm = logic.getCurrentScene().filterManager
+fm.setFSREnabled(True, quality=render.FSR_QUALITY_QUALITY)
+fm.changeFSRValues(enabled=True, quality=render.FSR_QUALITY_BALANCED, sharpness=0.8)
+print(fm.isFSREnabled(), fm.getFSRRenderScale())</code></pre>
+
+                    <hr class="rn-hr">
+
+                    <h2>Temporal Anti-Aliasing (TAA) &amp; Velocity Buffer</h2>
+                    <p>Full TAA resolve pipeline with Halton sub-pixel jitter (4, 8, or 16 samples), YCoCg variance clipping, depth/disocclusion rejection, silhouette stability, orthographic camera jitter support, and automatic history invalidation on resize, camera switch, projection change, or teleport.</p>
+                    <ul class="rn-list">
+                        <li>Per-pixel motion vectors for rigid objects via the new <code>Velocity</code> render attachment (<code>GAME_ATTACHMENT_VELOCITY</code>), backed by per-object <code>previousWorldTransform</code> and <code>resetTemporalTransform()</code>.</li>
+                        <li>Temporal buffer bind codes and invalidation diagnostics exposed in both <code>KX_2DFilterManager</code> and <code>bge.render</code>.</li>
+                    </ul>
+                    <div class="rn-compare">
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/taa_off.jpg" alt="TAA Off comparison" loading="lazy">
+                            <figcaption>TAA Off</figcaption>
+                        </figure>
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/taa_on.jpg" alt="TAA On comparison" loading="lazy">
+                            <figcaption>TAA On</figcaption>
+                        </figure>
+                    </div>
+
+                    <hr class="rn-hr">
+
+                    <h2>Color Grading Post-Processing (Replaces Tonemap)</h2>
+                    <p>New <b>Color Grading</b> SceneFX pass (<code>gpu_shader_fx_color_grading_frag.glsl</code> / <code>RAS_ColorGrading2DFilter.glsl</code>) replacing the legacy Tonemap filter.</p>
+                    <ul class="rn-list">
+                        <li><b>Tonemapping curves</b>: <i>None</i>, <i>Tonemap (Custom)</i>, <i>ACES</i>, <i>AgX</i>, and <i>Filmic</i>.</li>
+                        <li><b>Full grading controls</b>: Exposure (EV, neutral <code>0.0</code>), Tonemap Gamma (<code>2.2</code>), Grading Gamma (<code>1.0</code>), Contrast, Gain, Saturation, Vibrance, Gradient Intensity, Lift (RGB), and 3-way Shadow / Midtone / Highlight color balance.</li>
+                        <li><b>Physically-based White Balance</b>: dual-color-space <b>Bradford Chromatic Adaptation Transform (CAT)</b> via CIE XYZ / LMS cone space with neutral D65 (<code>6500K</code>).</li>
+                        <li>Automatic linear/sRGB working color space handling and <b>OpenColorIO (OCIO) 1.x / 2.x</b> compatibility layer.</li>
+                    </ul>
+                    <div class="rn-compare-3">
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/color_grading_off.jpg" alt="Color Grading Off" loading="lazy">
+                            <figcaption>Color Grading Off</figcaption>
+                        </figure>
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/color_grading_on.jpg" alt="Color Grading Tonemap and Contrast" loading="lazy">
+                            <figcaption>Tonemap / Contrast</figcaption>
+                        </figure>
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/color_grading_agx.jpg" alt="Color Grading AgX and Filmic" loading="lazy">
+                            <figcaption>AgX / Filmic</figcaption>
+                        </figure>
+                    </div>
+                    <p class="rn-code-label">API Changes</p>
+                    <pre class="rn-code"><code>from bge import logic, render
+
+fm = logic.getCurrentScene().filterManager
+fm.changeColorGradingValues(
+    enabled=True,
+    exposure=0.25,
+    contrast=1.08,
+    saturation=1.05,
+    temperature=6500.0,
+    tonemap_type=render.TONEMAP_AGX,
+)</code></pre>
+
+                    <hr class="rn-hr">
+
+                    <h2>Unified Atmospheric Sky &amp; Shared Environment Map</h2>
+                    <p>Sky atmosphere is now evaluated once into a shared <code>256x128 RGBA16F</code> equirectangular environment texture (<code>sky_env_tex</code>) with mipmaps, reused across materials, SSAO, and SSR in both Viewport and Game Mode.</p>
+                    <ul class="rn-list">
+                        <li>Eliminates redundant per-material environment sky evaluations and skips sky calculations when ambient is zero.</li>
+                        <li>Updated atmospheric sky and stars shader.</li>
+                    </ul>
+
+                    <hr class="rn-hr">
+
+                    <h2>SSAO (Alchemy AO) &amp; Screen-Space Global Illumination (GI)</h2>
+                    <ul class="rn-list">
+                        <li>Upgraded to procedural <b>Alchemy AO</b> sampling with synchronized GPU Viewport and RAS Game Mode pipelines.</li>
+                        <li>Integrates Albedo buffer, world-space <code>sun_dir</code> (updated per frame), <code>sky_env_tex</code>, metallic surface corrections, and sky ambient fade.</li>
+                        <li>Fixed <code>use_SSAO_GI</code> toggling so GI bounce properly disables when turned off.</li>
+                    </ul>
+                    <div class="rn-compare">
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/ssao_off.jpg" alt="SSAO Off" loading="lazy">
+                            <figcaption>SSAO Off</figcaption>
+                        </figure>
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/ssao_on.jpg" alt="SSAO Alchemy AO On" loading="lazy">
+                            <figcaption>SSAO (Alchemy AO) On</figcaption>
+                        </figure>
+                    </div>
+
+                    <hr class="rn-hr">
+
+                    <h2>Screen Space Reflections (SSR) Overhaul</h2>
+                    <ul class="rn-list">
+                        <li>Unified G-Buffer and Albedo attachment exposure across Viewport and Game Mode.</li>
+                        <li>Added atmospheric sky / world reflection fallback via <code>sky_env_tex</code>, <code>sun_dir</code>, and <code>sky_col</code>.</li>
+                        <li>Prevented grazing-angle self-intersections on ground planes and improved auto-bias behavior.</li>
+                        <li>Simplified controls: removed legacy <code>roughness</code> parameter and renamed <code>Bias</code> to <b>Thickness</b> in the UI.</li>
+                    </ul>
+                    <img class="rn-showcase" src="/news/2026_12/img/materials_showcase.jpg" alt="Range Engine 1.67 materials showcase" loading="lazy">
+                    <img class="rn-showcase" src="/news/2026_12/img/ssr_sss_showcase.jpg" alt="SSR and SSS showcase" loading="lazy">
+
+                    <hr class="rn-hr">
+
+                    <h2>Subsurface Scattering (SSS) Improvements</h2>
+                    <ul class="rn-list">
+                        <li>Improved viewport and material SSS shading with inverted SSS texture support, additive accumulation via <code>shade_add</code>, <code>visifac</code> attenuation, shadow fade, and CSM restriction to Sun lamps.</li>
+                    </ul>
+                    <img class="rn-showcase" src="/news/2026_12/img/sss_dragon_backlight.jpg" alt="Subsurface Scattering dragon backlight showcase" loading="lazy">
+                    <img class="rn-showcase" src="/news/2026_12/img/sss_skin_showcase.jpg" alt="Subsurface Scattering skin showcase" loading="lazy">
+
+                    <hr class="rn-hr">
+
+                    <h2>Area Lamps Optimization, Shadow Mapping &amp; Range Gizmo</h2>
+                    <ul class="rn-list">
+                        <li>Merged area lamp visibility and diffuse math into <code>lamp_visibility_area</code> with behind-plane and Sphere cutoff early-outs and normalized attenuation.</li>
+                        <li>Added representative-point GGX specular with divide-by-zero guards and <code>LA_NO_DIFF</code> support.</li>
+                        <li>Added <b>Area Lamp Shadow Mapping</b> (wide perspective frustum behind the emitter) compatible with Simple, PCF, Jitter, Penumbra, and VSM shadows, with <i>Show Shadow Box</i> UI support.</li>
+                        <li>Exposed <code>use_sphere</code> on <code>AreaLamp</code> along with a wireframe bounding box gizmo in the 3D Viewport.</li>
+                    </ul>
+
+                    <hr class="rn-hr">
+
+                    <h2>Penumbra Shadows, Bloom, Vignette &amp; Light Scattering</h2>
+                    <ul class="rn-list">
+                        <li><b>Penumbra Shadows</b>: upgraded with <i>Penumbra Definitive Edition</i> and <i>Penumbra Shadow Ultimate</i> quality improvements.</li>
+                        <li><b>Vignette Overhaul</b>: replaced <code>size</code> with <code>radius</code>, <code>softness</code>, <code>intensity</code>, <code>shape</code> (circular to squircle), and automatic render-target <code>aspect</code>.</li>
+                        <li><b>Bloom Optimization</b>: reduced sample count, refined Gaussian weights, and optimized shader loops.</li>
+                        <li><b>Light Scattering</b>: corrected and optimized vector space calculations in both Viewport and Game Mode.</li>
+                    </ul>
+                    <img class="rn-showcase" src="/news/2026_12/img/emissive_bloom_showcase.jpg" alt="Emissive and bloom showcase" loading="lazy">
+                    <div class="rn-compare">
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/vignette_off.jpg" alt="Vignette Off" loading="lazy">
+                            <figcaption>Vignette Off</figcaption>
+                        </figure>
+                        <figure class="rn-figure">
+                            <img src="/news/2026_12/img/vignette_on.jpg" alt="Vignette On" loading="lazy">
+                            <figcaption>Vignette On</figcaption>
+                        </figure>
+                    </div>
+
+                    <hr class="rn-hr">
+
+                    <h2>Misc Additions</h2>
+                    <ul class="rn-list">
+                        <li>Unified SceneFX and user Render Attachment slot mapping with <code>glDrawBuffers</code> guards.</li>
+                        <li>Preserved vertex color alpha channel (<code>VERTEX_COLOR.a</code> now passes <code>attvcol.w</code> instead of hardcoded <code>1.0</code>).</li>
+                        <li>Exposed <code>ge_gbuffer</code>, <code>albedobuffer</code>, <code>normalbuffer</code>, <code>sun_dir</code>, <code>sky_col</code>, and <code>sky_env_tex</code> to 2D filter shaders.</li>
+                        <li>Added <code>KX_2DFilter.setTexture3D(index, bindCode, samplerName="")</code> for <code>GL_TEXTURE_3D</code> volumes in custom 2D filters.</li>
+                        <li>Dynamic on-demand creation and keyword argument support for all built-in SceneFX Python methods in <code>KX_2DFilterManager</code>.</li>
+                        <li>Added state getters: <code>isColorGradingEnabled()</code>, <code>getWorkingColorSpace()</code>, <code>isBloomEnabled()</code>, <code>isLightScatterEnabled()</code>, <code>isSSREnabled()</code>, <code>isSSAOEnabled()</code>, <code>isFXAAEnabled()</code>, <code>isVignetteEnabled()</code>, <code>isTAAEnabled()</code>, <code>isFSREnabled()</code>, and <code>getFSRRenderScale()</code>.</li>
+                        <li>Added <code>bge.logic.RAS_2DFILTER_COLORGRADING</code>, <code>RAS_2DFILTER_TAA</code>, <code>RAS_2DFILTER_FSR</code>, <code>RAS_2DFILTER_FSR_RCAS</code>, <code>bge.render.FSR_QUALITY_*</code>, <code>TONEMAP_*</code>, and <code>TAA_INVALIDATION_*</code> constants.</li>
+                        <li>Enabled <code>m_autoUpdateBounds</code> by default on <code>KX_GameObject</code>.</li>
+                        <li>Added <b>Visual Studio 2026</b> build support (requires CMake 4.2.0+).</li>
+                        <li>Added a <i>Mouse Sensitivity</i> slider to the Debug Mode options panel.</li>
+                        <li>Bundled Christmas Special Edition visual branding (icon, logo, and snowy splash screen).</li>
+                    </ul>
+
+                    <h2>Bug Fixes</h2>
+                    <ul class="rn-list">
+                        <li>Fixed legacy 1.6 / 1.6 Rev1 / 1.6 Rev2 <code>.range</code> SceneFX flag migration (<code>TONEMAP → COLORGRADING</code>, <code>LightScatter</code>, <code>SSR</code>, <code>SSAO</code>, <code>FXAA</code>, <code>Vignette</code>, <code>SSAO_GI</code>) and Vignette default initialization.</li>
+                        <li>Fixed <code>changeSSRValues</code> not updating <code>SSR_BUFFER</code> (previously only updated <code>SSR_BLUR</code>).</li>
+                        <li>Fixed <code>changeSSAOValues</code> leaving <code>use_ssi</code> / <code>ssi_irradiance</code> uninitialized and ensured GI properly turns off when <code>use_ssi=False</code>.</li>
+                        <li>Fixed <code>changeBloomValues</code> omitting the 7th blur pass (<code>Bloom6</code>).</li>
+                        <li>Fixed <code>changeLightScatterValues</code> leaving the composite pass active when disabling and synced <code>scene-&gt;SetUseLightScatter()</code>.</li>
+                        <li>Fixed <code>changeFSRValues</code> overwriting <code>mip_bias</code> with <code>0.0</code> when omitted and added temporal history invalidation on quality/scale changes.</li>
+                        <li>Fixed dynamic Color Grading initialization to respect the scene's color management setting for <code>convert_srgb</code>.</li>
+                        <li>Fixed ImGui Debug Mode sliders (<code>Profile Size</code>, <code>Debug Properties Size</code>, <code>Mouse Sensitivity</code>) initializing to <code>0</code> instead of <code>1.0</code>.</li>
+                        <li>Fixed UI flickering bug on Linux and added OpenColorIO 1.x / 2.x compatibility.</li>
+                        <li>Fixed <code>bge.logic.globalDict</code> save/load handling with <code>.rasec</code> encrypted files.</li>
+                    </ul>
+
+                    <h2>Breaking Changes / Migration Notes</h2>
+                    <ul class="rn-list">
+                        <li><b>Tonemap → Color Grading</b>: <code>filterManager.changeTonemapValues(...)</code> has been replaced by <code>filterManager.changeColorGradingValues(...)</code>. Neutral exposure is now <code>0.0</code> EV.</li>
+                        <li><b>Vignette Parameters</b>: <code>vignette.size</code> was removed; use <code>radius</code>, <code>softness</code>, <code>intensity</code>, and <code>shape</code>.</li>
+                        <li><b>SSR Parameters</b>: <code>ssr.roughness</code> was removed and <code>Bias</code> was renamed to <i>Thickness</i> in the UI (still passed as <code>bias</code> in Python).</li>
+                        <li><b>Vertex Color Alpha</b>: Custom material shaders reading <code>VERTEX_COLOR.a</code> now receive the actual alpha channel instead of constant <code>1.0</code>.</li>
+                    </ul>
+
+                    <hr class="rn-hr">
+
                     <h2 style="font-size:32px;margin-top:20px;">Download now on the <a style="color:rgb(228, 42, 42);" href="/download">Download Page</a> or support us on <a style="color:rgb(228, 42, 42);" target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/rangeengine">Patreon</a></h2>
                 </div>
             </div>
@@ -64,6 +422,55 @@
         <script>
             const icons = document.querySelectorAll('i');
             icons.forEach(icon => { icon.setAttribute('translate', 'no'); });
+        </script>
+        <div class="zoom-overlay" id="zoom-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+            <img id="zoom-overlay-img" src="" alt="">
+            <div class="zoom-overlay-caption" id="zoom-overlay-caption"></div>
+        </div>
+        <script>
+            (function () {
+                const overlay = document.getElementById('zoom-overlay');
+                const overlayImg = document.getElementById('zoom-overlay-img');
+                const overlayCaption = document.getElementById('zoom-overlay-caption');
+                if (!overlay || !overlayImg) return;
+
+                let isOpen = false;
+                let openScrollY = 0;
+
+                const openZoom = (img) => {
+                    overlayImg.src = img.dataset.zoomSrc || img.currentSrc || img.src;
+                    overlayImg.alt = img.alt || '';
+                    const figure = img.closest('figure');
+                    const caption = figure ? figure.querySelector('figcaption')?.textContent : '';
+                    overlayCaption.textContent = caption || img.alt || '';
+                    overlayCaption.style.display = overlayCaption.textContent ? 'block' : 'none';
+                    openScrollY = window.scrollY;
+                    overlay.classList.add('is-open');
+                    overlay.setAttribute('aria-hidden', 'false');
+                    isOpen = true;
+                };
+
+                const closeZoom = () => {
+                    if (!isOpen) return;
+                    overlay.classList.remove('is-open');
+                    overlay.setAttribute('aria-hidden', 'true');
+                    isOpen = false;
+                };
+
+                document.querySelectorAll('.rn-figure img, .rn-showcase, .nac-banner').forEach((img) => {
+                    img.addEventListener('click', () => openZoom(img));
+                });
+
+                overlay.addEventListener('click', closeZoom);
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeZoom();
+                });
+                window.addEventListener('scroll', () => {
+                    if (isOpen && Math.abs(window.scrollY - openScrollY) > 12) {
+                        closeZoom();
+                    }
+                }, { passive: true });
+            })();
         </script>
         <script src="/js/main.js" defer></script>
     </body>
