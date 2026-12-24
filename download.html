@@ -69,8 +69,14 @@
         </div>
         <div class="artigoscontrib" style="font-family: Roboto Condensed;max-height:none;padding-bottom:24px;">
           <div>
+            <!--RELEASE COUNTDOWN (until 2026-12-25T00:00:00Z)-->
+            <div id="release-countdown" style="margin:6px auto 10px;max-width:320px;padding:14px 18px;background:rgba(188,36,36,0.14);border:1px solid rgba(255,80,80,0.35);border-radius:8px;text-align:center;">
+              <div style="font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#ffb4b4;margin-bottom:6px;">Available in</div>
+              <div id="release-countdown-time" style="font-size:32px;font-weight:700;letter-spacing:2px;color:#ffffff;font-variant-numeric:tabular-nums;line-height:1.1;">--:--:--</div>
+              <div style="font-size:11px;color:#cfcfcf;margin-top:6px;">December 25, 2026 &bull; 00:00 UTC</div>
+            </div>
             <!--DOWNLOAD DROPDOWN-->
-            <ul style="padding:0;margin:0px;" translate="no">
+            <ul id="download-buttons" style="padding:0;margin:0px;display:none;" translate="no">
               <div class="splash-links">
                 <div class="spl-link-button" id="down-dpd-bt">
                   <div class="spl-link-ico" id="spl-link-button-small">
@@ -288,6 +294,45 @@
     <script>
       const icons = document.querySelectorAll('i');
       icons.forEach(icon => { icon.setAttribute('translate', 'no'); });
+    </script>
+    <script>
+      (function () {
+        const releaseAt = Date.parse('2026-12-25T00:00:00Z');
+        const countdownBox = document.getElementById('release-countdown');
+        const timeEl = document.getElementById('release-countdown-time');
+        const buttons = document.getElementById('download-buttons');
+        if (!countdownBox || !timeEl || !buttons) return;
+
+        const pad = (n) => String(n).padStart(2, '0');
+        let timerId = null;
+
+        const unlock = () => {
+          countdownBox.style.display = 'none';
+          buttons.style.display = '';
+          if (timerId) clearInterval(timerId);
+        };
+
+        const tick = () => {
+          const diff = releaseAt - Date.now();
+          if (diff <= 0) {
+            unlock();
+            return;
+          }
+          const totalSec = Math.floor(diff / 1000);
+          const days = Math.floor(totalSec / 86400);
+          const hours = Math.floor((totalSec % 86400) / 3600);
+          const mins = Math.floor((totalSec % 3600) / 60);
+          const secs = totalSec % 60;
+          timeEl.textContent = days > 0
+            ? `${days}d ${pad(hours)}:${pad(mins)}:${pad(secs)}`
+            : `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+        };
+
+        tick();
+        if (releaseAt - Date.now() > 0) {
+          timerId = setInterval(tick, 1000);
+        }
+      })();
     </script>
   </body>
 </html>
