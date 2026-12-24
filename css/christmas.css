@@ -1,0 +1,121 @@
+/* Christmas / Winter Theme Overlay — preserves original layout & buttons */
+
+#christmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+/* Ensure snowy background image fills viewport cleanly with subtle Ken Burns motion */
+img.backvideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: -1000;
+  will-change: transform, scale;
+  animation: christmasKenBurns 26s ease-in-out infinite alternate;
+}
+
+@keyframes christmasKenBurns {
+  0% {
+    scale: 1.04;
+    object-position: 48% 50%;
+  }
+  100% {
+    scale: 1.14;
+    object-position: 52% 48%;
+  }
+}
+
+/* Subtle winter frost edge along bottom of header */
+.header {
+  border-bottom: 1px solid rgba(215, 236, 255, 0.16);
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 8px;
+  pointer-events: none;
+  opacity: 0.72;
+  background-repeat: repeat-x;
+  background-size: 240px 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 8' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L240,0 L240,2.5 C224,2.5 218,6.5 204,6.2 C190,5.9 182,2.2 166,2.4 C150,2.6 144,7.2 128,7 C112,6.8 106,2.5 90,2.8 C74,3.1 66,6.8 50,6.5 C34,6.2 24,2.2 10,2.5 C4,2.6 2,2.4 0,2.2 Z' fill='%23eef7ff' fill-opacity='0.82'/%3E%3C/svg%3E");
+}
+
+/* Give the Christmas header logo a gentle readable sizing & crisp contrast */
+.header .logo {
+  max-width: 175px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+.header .logo:hover {
+  filter: brightness(118%) drop-shadow(0 0 10px rgba(220, 240, 255, 0.35));
+}
+
+/* Subtle cool-winter atmospheric tint on hero backdrop (keeps text & buttons unchanged) */
+.indexsec,
+.downsec {
+  background-color: rgba(4, 10, 22, 0.28);
+}
+
+/* Delicate snow crest at top of main dark bands & footer */
+.ltsnw-article {
+  position: relative;
+  border-top: 2px solid rgba(232, 244, 255, 0.22);
+}
+
+.ltsnw-article::before,
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  height: 8px;
+  pointer-events: none;
+  opacity: 0.65;
+  background-repeat: repeat-x;
+  background-size: 260px 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 8' preserveAspectRatio='none'%3E%3Cpath d='M0,8 L260,8 L260,5 C244,5 236,1.2 218,1.5 C200,1.8 190,5.5 172,5.2 C154,4.9 144,0.8 126,1.2 C108,1.6 98,5.5 80,5.2 C62,4.9 50,1.2 32,1.6 C16,2 8,5 0,5 Z' fill='%23eaf4ff' fill-opacity='0.85'/%3E%3C/svg%3E");
+}
+
+footer {
+  position: relative;
+  border-top: 1px solid rgba(220, 238, 255, 0.16);
+}
+
+/* Keep slider dots perfectly aligned, clickable, and spaced from adjacent text */
+.articles-cont {
+  gap: 28px;
+}
+
+.slider {
+  padding: 0;
+}
+
+.slider li {
+  inset: 0;
+  pointer-events: none;
+}
+
+.slider label {
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.slider img {
+  object-fit: cover;
+}

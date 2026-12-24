@@ -79,4 +79,12 @@ document.addEventListener('DOMContentLoaded', () => {
   loadHTML('#header', '/header.html', initResponsiveNav);
   loadHTML('#footer', '/footer.html', updateCopyrightYear);
   loadHTML('#faq', '/faqdiv.html', initFaqAccordion);
+
+  if (!document.getElementById('christmas-snow-script')) {
+    const snowScript = document.createElement('script');
+    snowScript.id = 'christmas-snow-script';
+    snowScript.src = resolveToRoot('/js/snow.js');
+    snowScript.defer = true;
+    document.head.appendChild(snowScript);
+  }
 });
