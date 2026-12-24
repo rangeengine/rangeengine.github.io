@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:fb="http://ogp.me/ns/fb#" prefix="og: https://ogp.me/ns#">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Merry Christmas! Range Engine 1.67 Experimental Edition - Range Engine News</title>
+        <meta name="description" content="Merry Christmas from the Range Engine team! Try our experimental 1.67 Christmas Special Edition featuring FSR, TAA, Color Grading, and major rendering upgrades."/>
+        <meta name="theme-color" content="#f00000">
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Merry Christmas! Range Engine 1.67 Experimental Edition Is Out!"/>
+        <meta property="og:description" content="Merry Christmas from the Range Engine team! Try our experimental 1.67 Christmas Special Edition featuring FSR, TAA, Color Grading, and major rendering upgrades."/>
+        <meta property="og:site_name" content="Range Engine - News"/>
+        <meta property="og:image" content="https://rangeengine.tech/img/webp/ogp_splash.webp"/>
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Rubik:wght@300..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/css/style.min.css">
+        <link rel="shortcut icon" href="/img/webp/favicon.webp" />
+    </head>
+    <body id="news-body">
+        <div id="header"></div>
+        <div class="news-article">
+            <div class="news-article-content">
+                <img class="nac-banner" src="/img/webp/ogp_splash.webp" alt="Range Engine 1.67 Christmas Special Edition Banner">
+                <div class="news-article-info">
+                    <h1>Merry Christmas! Range Engine 1.67 Experimental Edition Is Out!</h1>
+                    <p style="color:rgb(87, 87, 87);margin-bottom:20px;">24 December 2026</p>
+                    <hr style="border-color:rgb(80, 80, 80);margin:20px 0;box-shadow:none;">
+                    <p><b>Merry Christmas and Happy Holidays to the entire Range Engine community!</b></p>
+                    <br>
+                    <p>To celebrate the holiday season and thank everyone who has supported, created games, shared feedback, and helped Range Engine grow throughout the year, we are releasing a special holiday gift: <b>Range Engine 1.67 (Christmas Special Edition)</b>!</p>
+                    <br>
+                    <p style="padding:12px 16px;font-size:14px;line-height:1.5;color:#ffd98a;background-color:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.35);border-radius:6px;">
+                        <b>Experimental Build Notice:</b> Range Engine 1.67 is an experimental holiday build (Windows x64 only, without Linux binaries or source code release). Please back up your projects before opening them in this version. For production work, we recommend using the previous LTS releases available on GitHub Releases.
+                    </p>
+                    <h2>What's new in Range Engine 1.67:</h2>
+                    <ul class="news-list">
+                        <li>AMD FSR Temporal Super Resolution &amp; RCAS Sharpening<p>Full temporal upscaling pipeline with Native AA, Ultra Quality, Quality, Balanced, Performance, Ultra Performance, and Custom scale presets, plus 5-tap RCAS sharpening and automatic MIP LOD bias.</p></li>
+                        <li>Temporal Anti-Aliasing (TAA) &amp; Velocity Buffer<p>New TAA resolve pipeline with Halton sub-pixel jitter, YCoCg variance clipping, depth disocclusion rejection, and per-pixel rigid motion vectors.</p></li>
+                        <li>Color Grading Post-Processing<p>Replaces the legacy Tonemap filter with ACES, AgX, Filmic, and Custom curves, physically-based Bradford white balance, exposure, contrast, vibrance, 3-way color balance, and OpenColorIO 1.x / 2.x compatibility.</p></li>
+                        <li>Unified Atmospheric Sky &amp; Shared Environment Map<p>Atmospheric sky is now rendered once into a shared HDR environment map reused across materials, SSAO, and SSR in both Viewport and Game Mode.</p></li>
+                        <li>SSAO (Alchemy AO), SSR &amp; Subsurface Scattering Overhauls<p>Upgraded procedural Alchemy AO with GI bounce fixes, improved Screen Space Reflections with sky fallback and grazing-angle fixes, and refined SSS shading.</p></li>
+                        <li>Area Lamp Shadows, Penumbra, Bloom &amp; Vignette Improvements<p>Added Area Lamp shadow mapping and range gizmo, upgraded Penumbra Shadows, optimized Bloom passes, and reworked Vignette controls.</p></li>
+                        <li>Expanded Python API &amp; Fixes<p>New SceneFX getters, 3D texture binding in custom 2D filters, legacy 1.6 SceneFX migration fixes, and festive Christmas branding.</p></li>
+                    </ul>
+                    <h3>See all technical details and visual comparisons in the <a class="alink" target="_blank" rel="noopener noreferrer" href="https://github.com/rangeengine/Range-Engine-Wiki/wiki/Release-notes-version-1.67">Full Release Notes</a></h3>
+                    <h2>Try It Today &amp; Happy Holidays!</h2>
+                    <p>We hope you have a wonderful Christmas and an amazing time experimenting with all the new rendering tools in Range Engine 1.67. Your feedback helps shape the future of the engine!</p>
+                    <h2 style="font-size:32px;margin-top:20px;">Download now on the <a style="color:rgb(228, 42, 42);" href="/download">Download Page</a> or support us on <a style="color:rgb(228, 42, 42);" target="_blank" rel="noopener noreferrer" href="https://www.patreon.com/rangeengine">Patreon</a></h2>
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+        <script>
+            var loader = document.getElementById("loading");
+            window.addEventListener("load", function(){
+                if (loader) {
+                    loader.style.display = "none";
+                }
+            })
+        </script>
+        <script>
+            const icons = document.querySelectorAll('i');
+            icons.forEach(icon => { icon.setAttribute('translate', 'no'); });
+        </script>
+        <script src="/js/main.js" defer></script>
+    </body>
+</html>
